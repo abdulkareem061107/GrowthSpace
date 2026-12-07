@@ -18,7 +18,9 @@
     USERS: 'gs_users_v1',
     WORKSPACES: 'gs_workspaces_v1',
     SESSION: 'gs_session_v1',
-    SEEDED: 'gs_seeded_v1'
+    SEEDED: 'gs_seeded_v1',
+    SOCIAL: 'gs_social_v1',
+    SEEDED_V2: 'gs_seeded_v2'
   };
 
   const LIMITS = {
@@ -37,7 +39,7 @@
     'public-profile'
   ]);
 
-  const PRIVATE_ROUTES = new Set([
+  const STUDENT_ROUTES = new Set([
     'dashboard',
     'activity',
     'vault',
@@ -49,8 +51,32 @@
     'portfolio',
     'profile',
     'shared-resources',
+    'people',
+    'communities',
+    'planner',
+    'share-studio',
+    'feedback',
     'settings'
   ]);
+
+  const RECRUITER_ROUTES = new Set([
+    'recruiter-dashboard',
+    'recruiter-discover',
+    'recruiter-search',
+    'recruiter-saved',
+    'recruiter-portfolios',
+    'recruiter-notifications',
+    'settings'
+  ]);
+
+  const PRIVATE_ROUTES = new Set([...STUDENT_ROUTES, ...RECRUITER_ROUTES]);
+
+  const VISIBILITY_OPTIONS = [
+    { value: 'only_me', label: 'Only Me', badge: 'badge-private', desc: 'Visible only to you' },
+    { value: 'followers', label: 'Followers', badge: 'badge-learning', desc: 'Visible to people following you & connections' },
+    { value: 'connections', label: 'Connections', badge: 'badge-violet', desc: 'Visible only to accepted connections' },
+    { value: 'everyone', label: 'Everyone', badge: 'badge-public', desc: 'Publicly visible on Explore & Portfolios' }
+  ];
 
   const ACHIEVEMENT_CATEGORIES = [
     'Academic',
@@ -60,6 +86,8 @@
     'Workshop',
     'Internship',
     'Volunteering',
+    'Hackathon',
+    'Technical Event',
     'Personal Milestone'
   ];
 
@@ -134,6 +162,11 @@
     profile: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     shared: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
     explore: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    people: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    communities: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    planner: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    shareStudio: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    feedback: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
     settings: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
   };
@@ -145,6 +178,7 @@
     currentRoute: 'landing',
     routeParam: null,
     vaultFolderId: 'all',
+    vaultTab: 'folders',
     docViewMode: 'grid',
     docSearch: '',
     docCategory: 'all',
@@ -161,9 +195,33 @@
     projCategory: 'all',
     exploreSearch: '',
     exploreTab: 'all',
+    exploreMainTab: 'work',
     exploreCategory: 'all',
+    oppType: 'all',
+    oppSearch: '',
     activityFilter: 'all',
-    publicProfileTab: 'overview'
+    activityMainTab: 'notifications',
+    publicProfileTab: 'overview',
+    journeyTab: 'timeline',
+    compareSemA: '',
+    compareSemB: '',
+    portfolioTab: 'portfolio',
+    peopleTab: 'discover',
+    peopleSearch: '',
+    peopleCollege: 'all',
+    peopleDept: 'all',
+    peopleSkill: 'all',
+    commTab: 'circles',
+    commSearch: '',
+    activeCircleId: null,
+    plannerFilter: 'all',
+    feedbackTab: 'studio',
+    settingsTab: 'account',
+    privacyPreviewAs: 'everyone',
+    recruiterSearch: '',
+    recruiterCollege: 'all',
+    recruiterDept: 'all',
+    recruiterSkill: 'all'
   };
 
   /* ------------------------------------------------------------------------
@@ -403,7 +461,19 @@
   }
 
   function getUsers() {
-    return readJSON(STORAGE_KEYS.USERS, []);
+    const raw = readJSON(STORAGE_KEYS.USERS, []);
+    return raw.map(hydrateUserRecord);
+  }
+
+  function hydrateUserRecord(u) {
+    if (!u) return u;
+    const accountType = u.accountType === 'recruiter' ? 'recruiter' : 'student';
+    const baseHandle = (u.fullName || 'user').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'student';
+    return {
+      ...u,
+      accountType,
+      username: u.username || `${baseHandle}_${String(u.id || '').slice(-4)}`
+    };
   }
 
   function saveUsers(users) {
@@ -416,6 +486,100 @@
 
   function saveWorkspaces(map) {
     writeJSON(STORAGE_KEYS.WORKSPACES, map);
+  }
+
+  function normalizeVisibility(v, fallback = 'only_me') {
+    if (v === 'public') return 'everyone';
+    if (v === 'private') return 'only_me';
+    if (v === 'only_me' || v === 'followers' || v === 'connections' || v === 'everyone') return v;
+    return fallback;
+  }
+
+  function visibilityMeta(v) {
+    const norm = normalizeVisibility(v);
+    return VISIBILITY_OPTIONS.find((o) => o.value === norm) || VISIBILITY_OPTIONS[0];
+  }
+
+  function hydrateWorkspaceRecord(ws, user = null) {
+    if (!ws) return null;
+    const prof = ws.profile || {};
+    // Preserve explicit legacy isPublic: true -> everyone; otherwise default account visibility is 'everyone' (Update 1)
+    let profVis = prof.visibility ? normalizeVisibility(prof.visibility, 'only_me') : (prof.isPublic === true ? 'everyone' : 'only_me');
+    const next = {
+      ...ws,
+      profile: {
+        fullName: prof.fullName || (user ? user.fullName : 'Student'),
+        username: prof.username || (user ? user.username : ''),
+        headline: prof.headline || '',
+        bio: prof.bio || '',
+        institution: prof.institution || '',
+        major: prof.major || '',
+        academicYear: prof.academicYear || '',
+        graduationYear: prof.graduationYear || '',
+        location: prof.location || '',
+        company: prof.company || '',
+        recruiterRole: prof.recruiterRole || '',
+        collegeVerified: Boolean(prof.collegeVerified),
+        skills: Array.isArray(prof.skills) ? prof.skills : [],
+        interests: Array.isArray(prof.interests) ? prof.interests : [],
+        avatarDataUrl: prof.avatarDataUrl || '',
+        visibility: profVis,
+        isPublic: profVis !== 'only_me',
+        portfolioVisibility: normalizeVisibility(prof.portfolioVisibility || profVis, 'everyone')
+      },
+      folders: Array.isArray(ws.folders) ? ws.folders : [],
+      documents: Array.isArray(ws.documents) ? ws.documents : [],
+      collections: Array.isArray(ws.collections) ? ws.collections : [],
+      savedResources: Array.isArray(ws.savedResources) ? ws.savedResources : [],
+      achievements: (ws.achievements || []).map((a) => ({ ...a, visibility: normalizeVisibility(a.visibility, 'only_me') })),
+      resources: (ws.resources || []).map((r) => ({ ...r, visibility: normalizeVisibility(r.visibility, 'only_me') })),
+      projects: (ws.projects || []).map((p) => ({
+        ...p,
+        visibility: normalizeVisibility(p.visibility, 'only_me'),
+        techStack: Array.isArray(p.techStack) ? p.techStack : [],
+        teamMembers: Array.isArray(p.teamMembers) ? p.teamMembers : [],
+        contributions: Array.isArray(p.contributions) ? p.contributions : []
+      })),
+      milestones: Array.isArray(ws.milestones) ? ws.milestones : [],
+      semesters: Array.isArray(ws.semesters) ? ws.semesters : [],
+      skillEvidence: Array.isArray(ws.skillEvidence) ? ws.skillEvidence : [],
+      plannerTasks: Array.isArray(ws.plannerTasks) ? ws.plannerTasks : [],
+      bookmarks: Array.isArray(ws.bookmarks) ? ws.bookmarks : [],
+      activities: Array.isArray(ws.activities) ? ws.activities : [],
+      recruiterSaved: Array.isArray(ws.recruiterSaved) ? ws.recruiterSaved : [],
+      recruiterNotes: ws.recruiterNotes && typeof ws.recruiterNotes === 'object' ? ws.recruiterNotes : {},
+      resumeDraft: ws.resumeDraft || null,
+      settings: {
+        theme: 'classic',
+        density: 'comfortable',
+        reducedMotion: false,
+        defaultDocView: 'grid',
+        defaultContentVisibility: 'only_me',
+        language: 'English',
+        discoveryVisible: true,
+        // Notification preferences (Part 9.3)
+        notifyUploads: true,
+        notifyAchievements: true,
+        notifyProjects: true,
+        notifyLikes: true,
+        notifyComments: true,
+        notifyFollowers: true,
+        notifyConnections: true,
+        notifyCollab: true,
+        notifyCircles: true,
+        notifyQuestions: true,
+        notifyFeedback: true,
+        notifyAcademicReminders: true,
+        // Engagement preferences (Part 9.4)
+        showLikeCounts: true,
+        showCommentCounts: true,
+        showReactionDetails: true,
+        allowComments: true,
+        allowReactions: true,
+        ...(ws.settings || {})
+      }
+    };
+    return next;
   }
 
   function getSession() {
@@ -438,39 +602,49 @@
 
   function getWorkspace(userId) {
     const all = getWorkspaces();
-    return all[userId] || null;
+    const user = getUsers().find((u) => u.id === userId) || null;
+    return all[userId] ? hydrateWorkspaceRecord(all[userId], user) : null;
   }
 
   function updateWorkspace(userId, updater) {
     const all = getWorkspaces();
-    const ws = all[userId] || createEmptyWorkspace({ fullName: 'Student' });
+    const user = getUsers().find((u) => u.id === userId) || null;
+    const ws = all[userId] ? hydrateWorkspaceRecord(all[userId], user) : createEmptyWorkspace({ fullName: user ? user.fullName : 'Student' });
     const next = updater(ws) || ws;
-    all[userId] = next;
+    all[userId] = hydrateWorkspaceRecord(next, user);
     saveWorkspaces(all);
-    return next;
+    return all[userId];
   }
 
-  function createEmptyWorkspace({ fullName, institution = '', major = '', academicYear = 'Year 1', includeSample = false }) {
+  function createEmptyWorkspace({ fullName, username = '', accountType = 'student', institution = '', major = '', academicYear = 'Year 1', company = '', recruiterRole = '', includeSample = false }) {
     const sem1Id = uid('sem');
     const sem2Id = uid('sem');
     const f1 = uid('fld');
     const f2 = uid('fld');
     const f3 = uid('fld');
 
-    const base = {
+    const base = hydrateWorkspaceRecord({
       profile: {
-        fullName: fullName || 'Student',
-        headline: major ? `${major} Student` : 'Lifelong Learner',
+        fullName: fullName || (accountType === 'recruiter' ? 'Recruiter' : 'Student'),
+        username,
+        headline: accountType === 'recruiter'
+          ? (recruiterRole || 'Campus Talent Recruiter')
+          : (major ? `${major} Student` : 'Lifelong Learner'),
         bio: '',
         institution,
         major,
         academicYear,
         graduationYear: '2027',
         location: '',
+        company,
+        recruiterRole,
+        collegeVerified: false,
         skills: [],
         interests: [],
         avatarDataUrl: '',
-        isPublic: false
+        visibility: accountType === 'recruiter' ? 'only_me' : 'everyone',
+        isPublic: accountType !== 'recruiter',
+        portfolioVisibility: 'everyone'
       },
       folders: [
         { id: f1, name: 'Academic Documents', createdAt: new Date().toISOString() },
@@ -478,20 +652,29 @@
         { id: f3, name: 'Project Files', createdAt: new Date().toISOString() }
       ],
       documents: [],
+      collections: [],
+      savedResources: [],
       achievements: [],
       resources: [],
       projects: [],
+      milestones: [],
+      skillEvidence: [],
+      plannerTasks: [],
       semesters: [
         { id: sem1Id, name: 'Fall 2025', period: 'Sep 2025 – Dec 2025', startDate: '2025-09-01', endDate: '2025-12-31' },
         { id: sem2Id, name: 'Spring 2026', period: 'Jan 2026 – May 2026', startDate: '2026-01-01', endDate: '2026-05-31' }
       ],
       bookmarks: [],
+      recruiterSaved: [],
+      recruiterNotes: {},
       activities: [
         {
           id: uid('act'),
           type: 'account',
           dimension: 'Learning',
-          message: 'Created GrowthSpace workspace (all records private by default).',
+          message: accountType === 'recruiter'
+            ? 'Created Recruiter talent discovery account.'
+            : 'Created GrowthSpace workspace (personal Vault & documents are private by default).',
           timestamp: new Date().toISOString(),
           read: false
         }
@@ -505,7 +688,7 @@
         reducedMotion: false,
         defaultDocView: 'grid'
       }
-    };
+    });
 
     if (!includeSample) return base;
 
@@ -847,24 +1030,409 @@
   /* ------------------------------------------------------------------------
      Growth Calculations (Authentic, strictly derived from real saved records)
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     Shared Social Graph, Permissions & Notifications Store (gs_social_v1)
+     ------------------------------------------------------------------------ */
+  function getSocialStore() {
+    const base = {
+      follows: [],
+      connectionRequests: [],
+      reactions: {},
+      comments: [],
+      questions: [],
+      collabInvites: [],
+      feedbackRequests: [],
+      feedbackItems: [],
+      studyCircles: [],
+      opportunities: [],
+      notifications: [],
+      blocks: [],
+      reports: [],
+      supportTickets: [],
+      insights: {}
+    };
+    const raw = readJSON(STORAGE_KEYS.SOCIAL, null);
+    if (!raw) return base;
+    return { ...base, ...raw };
+  }
+
+  function saveSocialStore(store) {
+    writeJSON(STORAGE_KEYS.SOCIAL, store);
+  }
+
+  function isUserBlocked(userA, userB) {
+    if (!userA || !userB) return false;
+    const s = getSocialStore();
+    return (s.blocks || []).some((b) => (b.blockerId === userA && b.blockedId === userB) || (b.blockerId === userB && b.blockedId === userA));
+  }
+
+  function isFollowing(followerId, followingId) {
+    if (!followerId || !followingId) return false;
+    const s = getSocialStore();
+    return (s.follows || []).some((f) => f.followerId === followerId && f.followingId === followingId);
+  }
+
+  function areConnected(userA, userB) {
+    if (!userA || !userB || userA === userB) return false;
+    const s = getSocialStore();
+    return (s.connectionRequests || []).some(
+      (r) => r.status === 'accepted' && ((r.fromId === userA && r.toId === userB) || (r.fromId === userB && r.toId === userA))
+    );
+  }
+
+  function getConnectionStatus(viewerId, targetId) {
+    if (!viewerId || !targetId || viewerId === targetId) return 'none';
+    const s = getSocialStore();
+    const req = (s.connectionRequests || []).find(
+      (r) => r.status !== 'rejected' && ((r.fromId === viewerId && r.toId === targetId) || (r.fromId === targetId && r.toId === viewerId))
+    );
+    if (!req) return 'none';
+    if (req.status === 'accepted') return 'connected';
+    return req.fromId === viewerId ? 'pending_sent' : 'pending_received';
+  }
+
+  function getConnectedUserIds(userId) {
+    const s = getSocialStore();
+    const ids = new Set();
+    (s.connectionRequests || []).forEach((r) => {
+      if (r.status === 'accepted') {
+        if (r.fromId === userId) ids.add(r.toId);
+        if (r.toId === userId) ids.add(r.fromId);
+      }
+    });
+    return Array.from(ids);
+  }
+
+  function getMutualConnections(userA, userB) {
+    if (!userA || !userB || userA === userB) return [];
+    const setA = new Set(getConnectedUserIds(userA));
+    return getConnectedUserIds(userB).filter((id) => setA.has(id));
+  }
+
+  function canViewerAccess(ownerId, rawVisibility, viewerUser = null, simulatedRole = null) {
+    const vis = normalizeVisibility(rawVisibility, 'only_me');
+    // Privacy Preview simulation mode
+    if (simulatedRole) {
+      if (simulatedRole === 'self') return true;
+      if (vis === 'only_me') return false;
+      if (simulatedRole === 'everyone') return vis === 'everyone';
+      if (simulatedRole === 'followers') return vis === 'everyone' || vis === 'followers';
+      if (simulatedRole === 'connections') return vis === 'everyone' || vis === 'followers' || vis === 'connections';
+      return false;
+    }
+
+    const viewerId = viewerUser ? viewerUser.id : null;
+    if (viewerId && viewerId === ownerId) return true;
+    if (viewerId && isUserBlocked(ownerId, viewerId)) return false;
+
+    if (vis === 'only_me') return false;
+    if (vis === 'everyone') return true;
+    if (!viewerId) return false;
+    // Recruiters only access 'everyone' content unless explicitly connected
+    if (vis === 'followers') return isFollowing(viewerId, ownerId) || areConnected(viewerId, ownerId);
+    if (vis === 'connections') return areConnected(viewerId, ownerId);
+    return false;
+  }
+
+  function pushNotification({ recipientId, actorId, type, title, message, targetRoute = 'activity', targetKey = '', targetOwnerId = '', prefKey = '' }) {
+    if (!recipientId || recipientId === actorId) return;
+    if (actorId && isUserBlocked(recipientId, actorId)) return;
+
+    const recipientWs = getWorkspace(recipientId);
+    if (recipientWs && recipientWs.settings && prefKey && recipientWs.settings[prefKey] === false) {
+      return;
+    }
+
+    const s = getSocialStore();
+    // Deduplicate identical recent unread notification (e.g. repeated like toggle)
+    const dup = (s.notifications || []).some(
+      (n) => !n.read && n.recipientId === recipientId && n.actorId === actorId && n.type === type && n.targetKey === targetKey
+    );
+    if (dup) return;
+
+    s.notifications.unshift({
+      id: uid('notif'),
+      recipientId,
+      actorId: actorId || '',
+      type,
+      title,
+      message,
+      targetRoute,
+      targetKey,
+      targetOwnerId,
+      read: false,
+      createdAt: new Date().toISOString()
+    });
+    if (s.notifications.length > 250) s.notifications = s.notifications.slice(0, 250);
+    saveSocialStore(s);
+  }
+
+  function getUserNotifications(userId) {
+    const s = getSocialStore();
+    return (s.notifications || []).filter((n) => n.recipientId === userId);
+  }
+
+  function getUnreadNotificationCount(userId) {
+    return getUserNotifications(userId).filter((n) => !n.read).length;
+  }
+
+  function recordInsightView(ownerId, viewerId, kind) {
+    if (!ownerId || ownerId === viewerId) return;
+    const s = getSocialStore();
+    s.insights = s.insights || {};
+    const entry = s.insights[ownerId] || { profileViews: 0, projectViews: 0, resourceViews: 0 };
+    if (kind === 'profile') entry.profileViews += 1;
+    if (kind === 'project') entry.projectViews += 1;
+    if (kind === 'resource') entry.resourceViews += 1;
+    s.insights[ownerId] = entry;
+    saveSocialStore(s);
+  }
+
+  // Ensure the interactive recruiter demo account exists on every startup.
+  // This is separate from optional showcase seeding so existing browser data
+  // or an earlier seed-version flag cannot leave the advertised demo login missing.
+  function ensureDemoRecruiterAccount() {
+    const users = getUsers();
+    const workspaces = getWorkspaces();
+    const demoEmail = 'recruiter.alex@techcorp.demo';
+    let recruiter = users.find((u) => u.id === 'demo-recruiter' || String(u.email || '').toLowerCase() === demoEmail);
+    let usersChanged = false;
+    let workspacesChanged = false;
+
+    if (!recruiter) {
+      recruiter = {
+        id: 'demo-recruiter',
+        fullName: 'Alex Rivera',
+        username: 'alex_rivera_talent',
+        email: demoEmail,
+        password: 'recruit2026',
+        accountType: 'recruiter',
+        createdAt: '2025-10-01T09:00:00.000Z',
+        isDemoAccount: true
+      };
+      users.push(recruiter);
+      usersChanged = true;
+    }
+
+    // Keep an existing account's password and profile untouched. Only repair
+    // the account type if this exact built-in demo account was seeded incorrectly.
+    if (recruiter.id === 'demo-recruiter' && recruiter.accountType !== 'recruiter') {
+      recruiter.accountType = 'recruiter';
+      usersChanged = true;
+    }
+
+    if (!workspaces[recruiter.id]) {
+      workspaces[recruiter.id] = createEmptyWorkspace({
+        fullName: recruiter.fullName || 'Alex Rivera',
+        accountType: 'recruiter',
+        company: 'TechCorp Campus Talent',
+        recruiterRole: 'Early-Career Technical Recruiter',
+        includeSample: false
+      });
+      workspaces[recruiter.id].recruiterSaved = ['demo-student-1'];
+      workspaces[recruiter.id].recruiterNotes = {
+        'demo-student-1': 'Strong civic data analytics portfolio and clean research documentation.'
+      };
+      workspacesChanged = true;
+    }
+
+    if (usersChanged) saveUsers(users);
+    if (workspacesChanged) saveWorkspaces(workspaces);
+  }
+
+  function ensureEnhancedDemoSeedData() {
+    if (localStorage.getItem(STORAGE_KEYS.SEEDED_V2)) return;
+
+    const users = getUsers();
+    const workspaces = getWorkspaces();
+
+    // Add Demo Recruiter account non-destructively
+    const recId = 'demo-recruiter';
+    if (!users.some((u) => u.id === recId)) {
+      users.push({
+        id: recId,
+        fullName: 'Alex Rivera',
+        username: 'alex_rivera_talent',
+        email: 'recruiter.alex@techcorp.demo',
+        password: 'recruit2026',
+        accountType: 'recruiter',
+        createdAt: '2025-10-01T09:00:00.000Z',
+        isDemoAccount: true
+      });
+      workspaces[recId] = createEmptyWorkspace({
+        fullName: 'Alex Rivera',
+        accountType: 'recruiter',
+        company: 'TechCorp Campus Talent',
+        recruiterRole: 'Early-Career Technical Recruiter',
+        includeSample: false
+      });
+      workspaces[recId].recruiterSaved = ['demo-student-1'];
+      workspaces[recId].recruiterNotes = {
+        'demo-student-1': 'Strong civic data analytics portfolio and clean research documentation.'
+      };
+    }
+
+    // Enrich showcase profiles (demo-student-1, demo-student-2) with techStack & skillEvidence without touching Maya's user edits
+    if (workspaces['demo-student-1']) {
+      const ws1 = hydrateWorkspaceRecord(workspaces['demo-student-1']);
+      ws1.profile.username = 'aarav_nair';
+      ws1.profile.visibility = 'everyone';
+      ws1.profile.isPublic = true;
+      if (ws1.projects[0]) {
+        ws1.projects[0].techStack = ['Python', 'Pandas', 'SQL', 'Chart.js'];
+        ws1.projects[0].githubUrl = 'https://github.com/example/transit-delay-explorer';
+        ws1.projects[0].documentation = 'Includes data cleaning pipeline, GTFS schedule parser, and corridor latency charts.';
+      }
+      if (!ws1.skillEvidence.length) {
+        ws1.skillEvidence.push(
+          { id: uid('ske'), skill: 'Python', evidenceType: 'project', evidenceId: 'pub_prj_1', note: 'Built GTFS analysis pipeline' },
+          { id: uid('ske'), skill: 'Statistics', evidenceType: 'resource', evidenceId: 'pub_res_1', note: 'Authored distribution reference guide' }
+        );
+      }
+      workspaces['demo-student-1'] = ws1;
+    }
+
+    if (workspaces['demo-student-2']) {
+      const ws2 = hydrateWorkspaceRecord(workspaces['demo-student-2']);
+      ws2.profile.username = 'elena_rostova';
+      ws2.profile.visibility = 'everyone';
+      ws2.profile.isPublic = true;
+      if (ws2.projects[0]) {
+        ws2.projects[0].techStack = ['Figma', 'HTML5', 'CSS3', 'WCAG 2.2'];
+        ws2.projects[0].demoUrl = 'https://example.com/calmnote-preview';
+        ws2.projects[0].documentation = 'Typography scale, contrast-checked colour tokens, and keyboard focus patterns.';
+      }
+      if (!ws2.skillEvidence.length) {
+        ws2.skillEvidence.push(
+          { id: uid('ske'), skill: 'WCAG Accessibility', evidenceType: 'achievement', evidenceId: 'pub_ach_2', note: 'Verified through accessibility audit coursework' },
+          { id: uid('ske'), skill: 'Design Systems', evidenceType: 'project', evidenceId: 'pub_prj_2', note: 'Created CalmNote UI token kit' }
+        );
+      }
+      workspaces['demo-student-2'] = ws2;
+    }
+
+    saveUsers(users);
+    saveWorkspaces(workspaces);
+
+    // Seed sample Study Circles & Opportunity Hub items if empty
+    const social = getSocialStore();
+    if (!social.studyCircles.length) {
+      social.studyCircles = [
+        {
+          id: 'circle_algo',
+          name: 'Algorithms & Problem Solving Circle (Sample)',
+          subject: 'Computer Science',
+          description: 'Collaborative study group for data structures, graph algorithms, and coding interview intuition.',
+          creatorId: 'demo-student-1',
+          memberIds: ['demo-student-1', 'demo-maya'],
+          posts: [
+            {
+              id: uid('cp'),
+              authorId: 'demo-student-1',
+              text: 'Welcome! Share your clean study sheets on BFS/DFS, dynamic programming, or time-complexity notes.',
+              resourceTitle: 'Probability Distributions Cheat Sheet (Sample)',
+              createdAt: '2026-03-10T12:00:00.000Z'
+            }
+          ],
+          isSample: true
+        },
+        {
+          id: 'circle_design',
+          name: 'Accessible UI & Product Design Lab (Sample)',
+          subject: 'Design & HCI',
+          description: 'Peer critiques on readable typography, inclusive colour contrast, and student portfolio storytelling.',
+          creatorId: 'demo-student-2',
+          memberIds: ['demo-student-2'],
+          posts: [
+            {
+              id: uid('cp'),
+              authorId: 'demo-student-2',
+              text: 'Drop your portfolio layouts or design system tokens if you want constructive accessibility feedback!',
+              resourceTitle: '',
+              createdAt: '2026-03-18T15:30:00.000Z'
+            }
+          ],
+          isSample: true
+        }
+      ];
+    }
+
+    if (!social.opportunities.length) {
+      social.opportunities = [
+        {
+          id: 'opp_1',
+          title: 'Campus Civic Tech Summer Fellowship (Illustrative Sample)',
+          type: 'Internship',
+          organisation: 'Civic Data Initiative',
+          deadline: '2026-05-15',
+          status: 'Open (Sample)',
+          source: 'Sample Demo Listing',
+          sourceUrl: 'https://example.org/civic-fellowship',
+          lastUpdated: '2026-04-01',
+          description: 'Illustrative sample opportunity entry demonstrating how GrowthSpace tracks deadlines, status, and source attribution.',
+          createdBy: 'demo-student-1',
+          isSample: true
+        },
+        {
+          id: 'opp_2',
+          title: 'Student Sustainability Designathon (Illustrative Sample)',
+          type: 'Hackathon',
+          organisation: 'University Innovation Network',
+          deadline: '2026-04-28',
+          status: 'Open (Sample)',
+          source: 'Sample Demo Listing',
+          sourceUrl: 'https://example.org/designathon',
+          lastUpdated: '2026-04-03',
+          description: '48-hour student build challenge focused on campus energy efficiency and accessible mobile interfaces.',
+          createdBy: 'demo-student-2',
+          isSample: true
+        },
+        {
+          id: 'opp_3',
+          title: 'Undergraduate Open-Source Documentation Grant (Illustrative Sample)',
+          type: 'Scholarship',
+          organisation: 'Open Knowledge Guild',
+          deadline: '2026-06-01',
+          status: 'Upcoming (Sample)',
+          source: 'Sample Demo Listing',
+          sourceUrl: 'https://example.org/docs-grant',
+          lastUpdated: '2026-04-05',
+          description: 'Micro-grant supporting students writing clear tutorials and study guides for open educational tools.',
+          createdBy: 'demo-student-1',
+          isSample: true
+        }
+      ];
+    }
+
+    saveSocialStore(social);
+    localStorage.setItem(STORAGE_KEYS.SEEDED_V2, '1');
+  }
+
+  function isSharedVisibility(v) {
+    const norm = normalizeVisibility(v, 'only_me');
+    return norm !== 'only_me';
+  }
+
   function computeGrowthMetrics(ws) {
     const docs = ws.documents || [];
     const achievements = ws.achievements || [];
     const resources = ws.resources || [];
     const projects = ws.projects || [];
+    const milestones = ws.milestones || [];
 
     const completedProjects = projects.filter((p) => p.status === 'Completed');
     const activeProjects = projects.filter((p) => p.status === 'In Progress');
     const planningProjects = projects.filter((p) => p.status === 'Planning');
 
     const publicCount =
-      (ws.profile.isPublic ? 1 : 0) +
-      achievements.filter((a) => a.visibility === 'public').length +
-      resources.filter((r) => r.visibility === 'public').length +
-      projects.filter((p) => p.visibility === 'public').length;
+      (isSharedVisibility(ws.profile.visibility) ? 1 : 0) +
+      achievements.filter((a) => isSharedVisibility(a.visibility)).length +
+      resources.filter((r) => isSharedVisibility(r.visibility)).length +
+      projects.filter((p) => isSharedVisibility(p.visibility)).length +
+      milestones.filter((m) => isSharedVisibility(m.visibility)).length;
 
     const learningPoints = docs.length * 5 + resources.length * 10;
-    const achievementPoints = achievements.length * 25;
+    const achievementPoints = achievements.length * 25 + milestones.length * 10;
     const creationPoints = completedProjects.length * 35 + (activeProjects.length + planningProjects.length) * 15;
     const sharingPoints = publicCount * 10;
 
@@ -997,7 +1565,9 @@
 
   function applyUserPreferences(ws) {
     if (!ws || !ws.settings) {
-      document.body.removeAttribute('data-theme');
+      // Logged-out/public pages use GrowthSpace Midnight by default.
+      // A signed-in workspace can still select its own saved appearance below.
+      document.body.setAttribute('data-theme', 'midnight');
       document.body.classList.remove('density-compact', 'reduced-motion');
       return;
     }
@@ -1032,6 +1602,28 @@
     }
   }
 
+  function defaultHomeRouteForUser(user) {
+    return user && user.accountType === 'recruiter' ? 'recruiter-dashboard' : 'dashboard';
+  }
+
+  function bindScrollReveals() {
+    const els = document.querySelectorAll('.reveal-on-scroll');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window) || document.body.classList.contains('reduced-motion')) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    els.forEach((el) => obs.observe(el));
+  }
+
   function renderCurrentRoute() {
     const { route, param } = parseHash();
     const user = getCurrentUser();
@@ -1049,12 +1641,23 @@
         window.location.hash = '#login';
       }
       applyUserPreferences(null);
-      renderPublicShell('login', null, 'Please sign in to access your private student workspace.');
+      renderPublicShell('login', null, 'Please sign in to access your private GrowthSpace workspace.');
       return;
     }
 
-    // Redirect signed-in user away from login/register to dashboard
+    // Redirect signed-in user away from login/register to role dashboard
     if ((route === 'login' || route === 'register') && user) {
+      navigate(defaultHomeRouteForUser(user));
+      return;
+    }
+
+    // Strict role separation (Part 5 & Part 8)
+    if (user && user.accountType === 'recruiter' && STUDENT_ROUTES.has(route) && route !== 'settings') {
+      showToast('Recruiter accounts cannot access student workspace pages.', 'warning');
+      navigate('recruiter-dashboard');
+      return;
+    }
+    if (user && user.accountType !== 'recruiter' && RECRUITER_ROUTES.has(route) && route !== 'settings') {
       navigate('dashboard');
       return;
     }
@@ -1065,8 +1668,11 @@
     if (PRIVATE_ROUTES.has(route) && user) {
       renderWorkspaceShell(route, user);
     } else if (route === 'explore' && user) {
-      // Allow signed-in user to view Explore inside their workspace shell seamlessly
-      renderWorkspaceShell('explore', user);
+      if (user.accountType === 'recruiter') {
+        renderWorkspaceShell('recruiter-discover', user);
+      } else {
+        renderWorkspaceShell('explore', user);
+      }
     } else if (PUBLIC_ROUTES.has(route)) {
       renderPublicShell(route, param);
     } else {
@@ -1086,18 +1692,22 @@
     document.getElementById('workspace-content').innerHTML = '';
     publicShell.classList.remove('hidden');
 
+    // Login and registration are focused screens, separate from public Explore/footer content.
+    document.body.classList.toggle('auth-route', route === 'login' || route === 'register');
+
     const user = getCurrentUser();
     applyUserPreferences(user ? getWorkspace(user.id) : null);
     const headerActions = document.getElementById('public-header-actions');
     const mobileActions = document.getElementById('mobile-auth-actions');
 
     if (user) {
+      const homeRoute = defaultHomeRouteForUser(user);
       headerActions.innerHTML = `
-        <a href="#dashboard" class="btn btn-primary" data-route="dashboard">Open Workspace</a>
+        <a href="#${homeRoute}" class="btn btn-primary" data-route="${homeRoute}">Open Workspace</a>
         <button type="button" class="btn btn-outline sign-out-trigger">Sign Out</button>
       `;
       mobileActions.innerHTML = `
-        <a href="#dashboard" class="btn btn-primary btn-full" data-route="dashboard">Open Workspace</a>
+        <a href="#${homeRoute}" class="btn btn-primary btn-full" data-route="${homeRoute}">Open Workspace</a>
         <button type="button" class="btn btn-outline btn-full sign-out-trigger">Sign Out</button>
       `;
     } else {
@@ -1138,69 +1748,69 @@
           <div>
             <div class="hero-pill">
               <span class="dot dot-sharing" style="margin:0;"></span>
-              <span>Student-First Digital Growth Platform</span>
+              <span>Unified Digital Growth Platform for College Students</span>
             </div>
             <h1 class="hero-title">Everything You've Learned. Everything You've Achieved. <span>One Space to Grow.</span></h1>
             <p class="hero-tagline">Your Digital World, Beautifully Organised.</p>
             <p class="hero-desc">
-              GrowthSpace brings together your academic documents, study notes, certificates, creative projects, and personal milestones in one calm, private-by-default workspace—and lets you publish a curated portfolio when you choose.
+              GrowthSpace brings together your personal Vault, study notes, achievements, collaborative projects, semester-wise Growth Journey, and curated Portfolio—helping you turn everyday learning into meaningful progress.
             </p>
             <div class="hero-cta">
-              <a href="#register" class="btn btn-primary btn-lg">Get Started Free</a>
-              <a href="#login" class="btn btn-outline btn-lg">Login to Workspace</a>
-              <a href="#explore" class="btn btn-ghost btn-lg">Explore Public Work</a>
+              <a href="#register" class="btn btn-primary btn-lg">Create Your GrowthSpace</a>
+              <a href="#explore" class="btn btn-outline btn-lg">Explore GrowthSpace</a>
+              <a href="#login" class="btn btn-ghost btn-lg">Login</a>
             </div>
             <div class="hero-trust">
-              <span><strong style="color:var(--indigo);">Private by default</strong> &bull; You control what is shared</span>
-              <span><strong style="color:var(--indigo);">IndexedDB Vault</strong> &bull; Real local document storage</span>
+              <span><strong style="color:var(--indigo);">Granular Privacy Controls</strong> &bull; Only Me, Followers, Connections, Everyone</span>
+              <span><strong style="color:var(--indigo);">Student &amp; Recruiter Accounts</strong> &bull; Role-based discovery</span>
             </div>
           </div>
 
           <div class="dashboard-preview-frame" aria-label="Student Dashboard Preview">
             <div class="preview-topbar">
               <div class="preview-dots"><span></span><span></span><span></span></div>
-              <span>GrowthSpace &bull; Student Dashboard</span>
-              <span class="badge" style="background:rgba(255,255,255,0.16); color:#fff;">Level 3 Builder</span>
+              <span>GrowthSpace &bull; Student Growth Journey</span>
+              <span class="badge" style="background:rgba(255,255,255,0.16); color:#fff;">Semester-Wise Timeline</span>
             </div>
             <div class="preview-body">
               <div class="preview-stats">
                 <div class="preview-stat-box">
-                  <div class="preview-stat-label">Vault Documents</div>
-                  <div class="preview-stat-val">18 Files</div>
+                  <div class="preview-stat-label">Vault &amp; Collections</div>
+                  <div class="preview-stat-val">IndexedDB Ready</div>
                 </div>
                 <div class="preview-stat-box">
-                  <div class="preview-stat-label">Achievements</div>
-                  <div class="preview-stat-val">7 Recorded</div>
+                  <div class="preview-stat-label">Skill Evidence</div>
+                  <div class="preview-stat-val">Linked Records</div>
                 </div>
                 <div class="preview-stat-box">
-                  <div class="preview-stat-label">Active Projects</div>
-                  <div class="preview-stat-val">3 In Progress</div>
+                  <div class="preview-stat-label">Team Projects</div>
+                  <div class="preview-stat-val">Collaborative</div>
                 </div>
                 <div class="preview-stat-box">
-                  <div class="preview-stat-label">Portfolio Visibility</div>
-                  <div class="preview-stat-val" style="color:var(--dim-creation);">Curated</div>
+                  <div class="preview-stat-label">Portfolio &amp; Resume</div>
+                  <div class="preview-stat-val" style="color:var(--dim-creation);">Exportable</div>
                 </div>
               </div>
               <div class="preview-dims">
                 <div class="preview-dim-row">
                   <span><span class="dot dot-learning"></span>Learning</span>
-                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:76%; background:var(--dim-learning);"></div></div>
-                  <span>76%</span>
+                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:78%; background:var(--dim-learning);"></div></div>
+                  <span>78%</span>
                 </div>
                 <div class="preview-dim-row">
                   <span><span class="dot dot-achievements"></span>Achievements</span>
-                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:64%; background:var(--dim-achievements);"></div></div>
-                  <span>64%</span>
+                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:66%; background:var(--dim-achievements);"></div></div>
+                  <span>66%</span>
                 </div>
                 <div class="preview-dim-row">
                   <span><span class="dot dot-creation"></span>Creation</span>
-                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:82%; background:var(--dim-creation);"></div></div>
-                  <span>82%</span>
+                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:84%; background:var(--dim-creation);"></div></div>
+                  <span>84%</span>
                 </div>
                 <div class="preview-dim-row">
                   <span><span class="dot dot-sharing"></span>Sharing</span>
-                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:45%; background:var(--dim-sharing);"></div></div>
-                  <span>45%</span>
+                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:52%; background:var(--dim-sharing);"></div></div>
+                  <span>52%</span>
                 </div>
               </div>
             </div>
@@ -1208,139 +1818,160 @@
         </div>
       </section>
 
-      <section class="section-block section-surface">
+      <section class="section-block section-surface reveal-on-scroll">
         <div class="container">
           <div class="section-heading">
-            <span class="section-kicker">Four Permanent Growth Dimensions</span>
-            <h2>A Holistic View of Student Development</h2>
-            <p>More than file storage—every document, note, milestone, and project connects across four meaningful dimensions.</p>
+            <span class="section-kicker">Four Dimensions Storytelling</span>
+            <h2>Every Stage of Student Growth, Connected</h2>
+            <p>More than a file folder or social feed—GrowthSpace connects four permanent dimensions across every semester.</p>
           </div>
           <div class="dimensions-grid">
             <div class="card card-hover dimension-card dim-learning">
               <div class="dim-icon-box">${ICONS.resources}</div>
               <h3>Learning</h3>
-              <p>Organise lecture notes, study guides, PDFs, and subject-wise learning resources inside a structured vault.</p>
+              <p>Store private academic files in your Vault, write study notes, join Study Circles, and save community resources with full attribution.</p>
             </div>
             <div class="card card-hover dimension-card dim-achievements">
               <div class="dim-icon-box">${ICONS.achievements}</div>
               <h3>Achievements</h3>
-              <p>Preserve academic honours, certifications, competitions, internships, and volunteering with supporting proof.</p>
+              <p>Preserve academic honours, hackathons, certifications, and internships with evidence—and generate Share Studio cards.</p>
             </div>
             <div class="card card-hover dimension-card dim-creation">
               <div class="dim-icon-box">${ICONS.projects}</div>
               <h3>Creation</h3>
-              <p>Track student projects from planning to completion, linked directly to their documents and outcomes.</p>
+              <p>Build solo or collaborative team projects, invite peers, track individual contributions, and request constructive feedback.</p>
             </div>
             <div class="card card-hover dimension-card dim-sharing">
               <div class="dim-icon-box">${ICONS.shared}</div>
               <h3>Sharing</h3>
-              <p>Keep everything private by default, and publish selected notes, projects, or your curated portfolio when ready.</p>
+              <p>Choose Only Me, Followers, Connections, or Everyone per item—and present a curated Portfolio &amp; Resume built from real records.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section-block">
+      <section class="section-block reveal-on-scroll">
         <div class="container">
           <div class="section-heading">
-            <span class="section-kicker">Everything Connected</span>
-            <h2>Built for Every Stage of Your Academic Journey</h2>
-            <p>Update a record once and watch your dashboard, growth timeline, storage meter, and portfolio stay in sync.</p>
+            <span class="section-kicker">One Connected Experience</span>
+            <h2>Six Core Pillars Working Together</h2>
+            <p>Each update flows seamlessly into the next—nothing sits isolated.</p>
           </div>
-          <div class="features-grid">
+          <div class="connected-flow">
             <div class="card card-hover">
-              <span class="badge badge-learning mb-1">Vault &amp; Documents</span>
-              <h3>Central Document Vault</h3>
-              <p>Upload up to 20 files at once (25 MB each, 500 MB demo capacity), organise into folders, preview PDFs/images/notes, and star favourites.</p>
+              <span class="badge badge-learning mb-1">1. Vault</span>
+              <h3>Private Document Vault</h3>
+              <p>Keep PDFs, lab reports, certificates, and personal collections safe and private by default.</p>
             </div>
             <div class="card card-hover">
-              <span class="badge badge-achievements mb-1">Achievements</span>
-              <h3>Milestone Archive</h3>
-              <p>Document certifications, awards, workshops, and internships with dates, issuing bodies, and attached evidence.</p>
+              <span class="badge badge-learning mb-1">2. Notes &amp; Resources</span>
+              <h3>Structured Knowledge</h3>
+              <p>Organise study notes by subject, publish guides selectively, and save peer resources with attribution.</p>
             </div>
             <div class="card card-hover">
-              <span class="badge badge-creation mb-1">Projects</span>
-              <h3>Project Lifecycle Tracking</h3>
-              <p>Manage Planning, In Progress, and Completed work with collaborators, linked documents, and outcome achievements.</p>
+              <span class="badge badge-achievements mb-1">3. Achievements</span>
+              <h3>Verified Milestones</h3>
+              <p>Record competitions, workshops, and awards linked directly to supporting Vault evidence.</p>
             </div>
             <div class="card card-hover">
-              <span class="badge badge-learning mb-1">Notes &amp; Resources</span>
-              <h3>Subject-Wise Knowledge</h3>
-              <p>Save study notes, reference links, and course guides. Keep them private or publish helpful notes to Explore.</p>
+              <span class="badge badge-creation mb-1">4. Projects</span>
+              <h3>Collaborative Builds</h3>
+              <p>Track tech stacks, GitHub/demo links, team roles, contributions, and peer feedback.</p>
             </div>
             <div class="card card-hover">
-              <span class="badge badge-violet mb-1">Growth Journey</span>
-              <h3>Semester-by-Semester Timeline</h3>
-              <p>Configure your academic periods and earn authentic levels and badges unlocked strictly from real saved records.</p>
+              <span class="badge badge-violet mb-1">5. Growth Journey</span>
+              <h3>Semester-Wise Timeline</h3>
+              <p>Visualise personal growth reports and compare semesters over time without competitive leaderboards.</p>
             </div>
             <div class="card card-hover">
-              <span class="badge badge-sharing mb-1">Portfolio &amp; My Story</span>
-              <h3>Curated Public Identity</h3>
-              <p>Select your strongest work for a clean academic portfolio and generate a factual My Story built from your real records.</p>
+              <span class="badge badge-sharing mb-1">6. Portfolio</span>
+              <h3>Curated Portfolio &amp; Resume</h3>
+              <p>Curate your best work, map Skill Evidence, preview privacy levels, and export a tailored resume.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section-block section-surface">
+      <section class="section-block section-surface reveal-on-scroll">
         <div class="container">
           <div class="section-heading">
-            <span class="section-kicker">How GrowthSpace Works</span>
-            <h2>From Scattered Files to an Organised Story</h2>
+            <span class="section-kicker">Illustrative Student Portfolio Showcase</span>
+            <h2>See How Students Present Real Growth</h2>
+            <p>These illustrative sample profiles demonstrate how GrowthSpace turns saved projects, notes, and milestones into a clear portfolio.</p>
           </div>
-          <div class="steps-grid">
-            <div class="card">
-              <div class="step-number">1</div>
-              <h3>Create Your Space</h3>
-              <p>Sign in with the demo student account or register a new profile in seconds.</p>
+          <div class="cards-grid-2">
+            <div class="card card-hover">
+              <div class="flex-between mb-1">
+                <div>
+                  <h3 style="margin-bottom:0.15rem;">Aarav Nair</h3>
+                  <div class="text-muted text-sm">B.S. Data Science &bull; Metro Institute of Technology</div>
+                </div>
+                <span class="badge badge-sample">Illustrative Sample</span>
+              </div>
+              <p class="text-sm">Focuses on civic analytics, probability study guides, and documented Python/SQL research projects.</p>
+              <div class="flex-center mb-2">
+                <span class="badge badge-creation">Transit Delay Pattern Explorer</span>
+                <span class="badge badge-achievements">Data Ethics Fellowship</span>
+              </div>
+              <a href="#public-profile/demo-student-1" class="btn btn-outline btn-sm">View Sample Portfolio</a>
             </div>
-            <div class="card">
-              <div class="step-number">2</div>
-              <h3>Vault &amp; Document</h3>
-              <p>Upload academic documents, log achievements, and save study notes—all private by default.</p>
+            <div class="card card-hover">
+              <div class="flex-between mb-1">
+                <div>
+                  <h3 style="margin-bottom:0.15rem;">Elena Rostova</h3>
+                  <div class="text-muted text-sm">B.Des Interaction Design &bull; Pacific College of Art &amp; Design</div>
+                </div>
+                <span class="badge badge-sample">Illustrative Sample</span>
+              </div>
+              <p class="text-sm">Documents WCAG accessibility systems, inclusive typography kits, and design critiques.</p>
+              <div class="flex-center mb-2">
+                <span class="badge badge-creation">CalmNote Reading Kit</span>
+                <span class="badge badge-achievements">Accessible Design Cert</span>
+              </div>
+              <a href="#public-profile/demo-student-2" class="btn btn-outline btn-sm">View Sample Portfolio</a>
             </div>
-            <div class="card">
-              <div class="step-number">3</div>
-              <h3>Connect Your Journey</h3>
-              <p>Link documents to projects and semesters to visualise real academic growth over time.</p>
-            </div>
-            <div class="card">
-              <div class="step-number">4</div>
-              <h3>Share Selectively</h3>
-              <p>Publish only the portfolio items and notes you want others to discover on Explore.</p>
-            </div>
-          </div>
-          <div class="text-center mt-3" style="text-align:center;">
-            <a href="#register" class="btn btn-primary btn-lg">Start Organising Your Growth</a>
           </div>
         </div>
       </section>
 
-      <section class="section-block">
+      <section class="section-block reveal-on-scroll">
         <div class="container">
           <div class="card card-lavender" style="padding:2.2rem;">
             <div class="cards-grid-2" style="align-items:center;">
               <div>
                 <span class="section-kicker">About GrowthSpace</span>
-                <h2>Built Around Student Privacy and Genuine Progress</h2>
-                <p>GrowthSpace is designed to give students a calm, structured space that outlasts a single semester. Everything starts private by default—you decide if and when to publish a resource, project, or portfolio.</p>
+                <h2>Authentic Progress Over Vanity Metrics</h2>
+                <p>College growth happens gradually across courses, side projects, internships, and study circles. GrowthSpace gives students one structured space to preserve that work privately, reflect semester by semester, and share thoughtfully with peers or recruiters.</p>
                 <a href="#about" class="btn btn-outline">Read More About GrowthSpace</a>
               </div>
               <div class="cards-grid-2">
                 <div class="card">
-                  <h4 style="margin-bottom:0.35rem;">Private by Default</h4>
-                  <p class="text-sm" style="margin:0;">Every upload, note, and milestone stays private unless explicitly shared.</p>
+                  <h4 style="margin-bottom:0.35rem;">Your Privacy, Your Rules</h4>
+                  <p class="text-sm" style="margin:0;">Vault files remain private by default. Individual items choose Only Me, Followers, Connections, or Everyone.</p>
                 </div>
                 <div class="card">
-                  <h4 style="margin-bottom:0.35rem;">Zero Fake Metrics</h4>
-                  <p class="text-sm" style="margin:0;">Levels, badges, and My Story reflect only your real saved records.</p>
+                  <h4 style="margin-bottom:0.35rem;">Evidence-Backed</h4>
+                  <p class="text-sm" style="margin:0;">Skill Evidence, Growth Reports, and Resumes pull strictly from your actual saved records.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <section class="section-block section-surface reveal-on-scroll">
+        <div class="container" style="text-align:center; max-width:700px;">
+          <span class="section-kicker">Ready to Begin</span>
+          <h2 style="font-size:clamp(1.7rem, 3vw, 2.3rem); margin-bottom:0.75rem;">Your growth deserves a space of its own.</h2>
+          <p class="mb-2">Start organising your academic documents, building collaborative projects, and mapping your semester-wise journey today.</p>
+          <div class="flex-center" style="justify-content:center;">
+            <a href="#register" class="btn btn-primary btn-lg">Create Your GrowthSpace</a>
+            <a href="#explore" class="btn btn-outline btn-lg">Explore GrowthSpace</a>
+          </div>
+        </div>
+      </section>
     `;
+    bindScrollReveals();
   }
 
   function renderFeaturesPage(container) {
@@ -1425,16 +2056,20 @@
               <img src="assets/logo.png" alt="GrowthSpace Logo" class="brand-logo" />
               <span class="brand-fallback" aria-hidden="true"><span class="brand-mark">GS</span></span>
               <h2 class="mt-2">Welcome Back to GrowthSpace</h2>
-              <p class="text-muted" style="margin:0;">Sign in to access your private student workspace</p>
+              <p class="text-muted" style="margin:0;">Sign in as a College Student or Recruiter</p>
             </div>
 
             ${notice ? `<div class="badge badge-coral mb-2" style="width:100%; justify-content:center; padding:0.6rem;">${escapeHtml(notice)}</div>` : ''}
 
             <div class="auth-demo-box">
-              <strong>Front-End Demo Mode:</strong> Authentication persists locally in your browser (not a production server).
+              <strong>Front-End Demo Mode:</strong> Authentication &amp; data persist locally in your browser (not a production backend).
               <div class="mt-1 flex-between">
-                <span>Demo: <code>maya.lin@university.edu</code> / <code>growth2026</code></span>
-                <button type="button" id="fill-demo-login" class="btn btn-outline btn-sm">Use Demo Account</button>
+                <span>Student: <code>maya.lin@university.edu</code> / <code>growth2026</code></span>
+                <button type="button" id="fill-demo-login" class="btn btn-outline btn-sm">Demo Student</button>
+              </div>
+              <div class="mt-1 flex-between">
+                <span>Recruiter: <code>recruiter.alex@techcorp.demo</code> / <code>recruit2026</code></span>
+                <button type="button" id="fill-recruiter-login" class="btn btn-outline btn-sm">Demo Recruiter</button>
               </div>
             </div>
 
@@ -1464,6 +2099,11 @@
       document.getElementById('login-password').value = 'growth2026';
     });
 
+    document.getElementById('fill-recruiter-login').addEventListener('click', () => {
+      document.getElementById('login-email').value = 'recruiter.alex@techcorp.demo';
+      document.getElementById('login-password').value = 'recruit2026';
+    });
+
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('login-email').value.trim().toLowerCase();
@@ -1473,7 +2113,7 @@
       const users = getUsers();
       const match = users.find((u) => u.email.toLowerCase() === email && u.password === password && !u.isCommunityShowcase);
       if (!match) {
-        errEl.textContent = 'Invalid email or password. Try the demo account or register a new profile.';
+        errEl.textContent = 'Invalid email or password. Try a demo account or register a new profile.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -1491,7 +2131,7 @@
       }
 
       showToast(`Welcome back, ${match.fullName}!`, 'success');
-      navigate('dashboard');
+      navigate(defaultHomeRouteForUser(match));
     });
   }
 
@@ -1499,18 +2139,39 @@
     container.innerHTML = `
       <section class="auth-section">
         <div class="container">
-          <div class="card auth-card" style="max-width:560px;">
+          <div class="card auth-card" style="max-width:580px;">
             <div class="auth-brand-top">
               <img src="assets/logo.png" alt="GrowthSpace Logo" class="brand-logo" />
               <span class="brand-fallback" aria-hidden="true"><span class="brand-mark">GS</span></span>
               <h2 class="mt-2">Create Your GrowthSpace</h2>
-              <p class="text-muted" style="margin:0;">Private by default &bull; Stored locally in your browser</p>
+              <p class="text-muted" style="margin:0;">Choose your account type &bull; Browser demo persistence</p>
             </div>
 
             <form id="register-form" novalidate>
               <div class="form-group">
-                <label class="form-label" for="reg-name">Full Name *</label>
-                <input id="reg-name" type="text" class="form-control" required placeholder="e.g., Jordan Alvarez" />
+                <label class="form-label">Account Type *</label>
+                <div class="role-picker" role="radiogroup" aria-label="Account Type">
+                  <button type="button" class="role-option active" data-role-pick="student" aria-pressed="true">
+                    <div class="role-option-title">College Student</div>
+                    <div class="role-option-desc">Vault, notes, projects, Growth Journey, portfolio &amp; communities</div>
+                  </button>
+                  <button type="button" class="role-option" data-role-pick="recruiter" aria-pressed="false">
+                    <div class="role-option-title">Recruiter</div>
+                    <div class="role-option-desc">Discover students, search skills, view public portfolios &amp; save candidates</div>
+                  </button>
+                </div>
+                <input type="hidden" id="reg-account-type" value="student" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="reg-name">Full Name *</label>
+                  <input id="reg-name" type="text" class="form-control" required placeholder="e.g., Jordan Alvarez" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-username">Username</label>
+                  <input id="reg-username" type="text" class="form-control" placeholder="e.g., jordan_alvarez" />
+                </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
@@ -1522,58 +2183,97 @@
                   <input id="reg-password" type="password" class="form-control" required minlength="6" placeholder="Min. 6 characters" />
                 </div>
               </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="reg-institution">School / University</label>
-                  <input id="reg-institution" type="text" class="form-control" placeholder="e.g., State University" />
+
+              <div id="reg-student-fields">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-institution">College / University</label>
+                    <input id="reg-institution" type="text" class="form-control" placeholder="e.g., State University" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reg-major">Department / Major</label>
+                    <input id="reg-major" type="text" class="form-control" placeholder="e.g., Computer Engineering" />
+                  </div>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="reg-major">Major / Field of Study</label>
-                  <input id="reg-major" type="text" class="form-control" placeholder="e.g., Computer Engineering" />
+                  <label class="form-label" for="reg-year">Academic Level / Year</label>
+                  <select id="reg-year" class="form-control">
+                    <option value="Freshman (Year 1)" selected>Freshman (Year 1)</option>
+                    <option value="Sophomore (Year 2)">Sophomore (Year 2)</option>
+                    <option value="Junior (Year 3)">Junior (Year 3)</option>
+                    <option value="Senior (Year 4)">Senior (Year 4)</option>
+                    <option value="Graduate / Postgraduate">Graduate / Postgraduate</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="reg-sample-data" />
+                    <span>Include clearly-labeled sample starter records to explore features</span>
+                  </label>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="reg-year">Academic Level / Year</label>
-                <select id="reg-year" class="form-control">
-                  <option value="High School">High School</option>
-                  <option value="Freshman (Year 1)" selected>Freshman (Year 1)</option>
-                  <option value="Sophomore (Year 2)">Sophomore (Year 2)</option>
-                  <option value="Junior (Year 3)">Junior (Year 3)</option>
-                  <option value="Senior (Year 4)">Senior (Year 4)</option>
-                  <option value="Graduate / Postgraduate">Graduate / Postgraduate</option>
-                </select>
+
+              <div id="reg-recruiter-fields" class="hidden">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-company">Company / Organisation *</label>
+                    <input id="reg-company" type="text" class="form-control" placeholder="e.g., Acme Labs" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reg-recruiter-role">Hiring Role / Title</label>
+                    <input id="reg-recruiter-role" type="text" class="form-control" placeholder="e.g., Campus Recruiter" />
+                  </div>
+                </div>
               </div>
-              <div class="form-group">
-                <label class="checkbox-inline">
-                  <input type="checkbox" id="reg-sample-data" />
-                  <span>Include clearly-labeled sample starter records to explore features</span>
-                </label>
-              </div>
+
               <div id="register-error" class="text-sm mb-2 hidden" style="color:#B9382C; font-weight:600;"></div>
-              <button type="submit" class="btn btn-primary btn-full btn-lg">Create Demo Account</button>
+              <button type="submit" class="btn btn-primary btn-full btn-lg">Create Account</button>
             </form>
 
             <p class="text-sm mt-2" style="text-align:center; margin-bottom:0;">
-              Already have a demo account? <a href="#login" class="fw-600">Sign in</a>
+              Already have an account? <a href="#login" class="fw-600">Sign in</a>
             </p>
           </div>
         </div>
       </section>
     `;
 
+    container.querySelectorAll('[data-role-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.rolePick;
+        document.getElementById('reg-account-type').value = role;
+        container.querySelectorAll('[data-role-pick]').forEach((b) => {
+          const active = b.dataset.rolePick === role;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.getElementById('reg-student-fields').classList.toggle('hidden', role !== 'student');
+        document.getElementById('reg-recruiter-fields').classList.toggle('hidden', role !== 'recruiter');
+      });
+    });
+
     document.getElementById('register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const accountType = document.getElementById('reg-account-type').value === 'recruiter' ? 'recruiter' : 'student';
       const fullName = document.getElementById('reg-name').value.trim();
+      const rawUsername = document.getElementById('reg-username').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const password = document.getElementById('reg-password').value;
       const institution = document.getElementById('reg-institution').value.trim();
       const major = document.getElementById('reg-major').value.trim();
       const academicYear = document.getElementById('reg-year').value;
-      const includeSample = document.getElementById('reg-sample-data').checked;
+      const company = document.getElementById('reg-company').value.trim();
+      const recruiterRole = document.getElementById('reg-recruiter-role').value.trim();
+      const includeSample = accountType === 'student' && document.getElementById('reg-sample-data').checked;
       const errEl = document.getElementById('register-error');
 
       if (!fullName || !email || password.length < 6) {
         errEl.textContent = 'Please enter your full name, a valid email address, and a password of at least 6 characters.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (accountType === 'recruiter' && !company) {
+        errEl.textContent = 'Please enter your company or organisation name for a Recruiter account.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -1585,20 +2285,29 @@
         return;
       }
 
+      const newId = uid(accountType === 'recruiter' ? 'rec' : 'stu');
+      const username = rawUsername || `${fullName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${newId.slice(-4)}`;
+
       const newUser = {
-        id: uid('stu'),
+        id: newId,
         fullName,
+        username,
         email,
         password,
+        accountType,
         createdAt: new Date().toISOString(),
         isDemoAccount: true
       };
 
       const newWs = createEmptyWorkspace({
         fullName,
+        username,
+        accountType,
         institution,
         major,
         academicYear,
+        company,
+        recruiterRole,
         includeSample
       });
 
@@ -1618,8 +2327,13 @@
         loggedInAt: new Date().toISOString()
       });
 
-      showToast('Workspace created! All records start private by default.', 'success');
-      navigate('dashboard');
+      showToast(
+        accountType === 'recruiter'
+          ? 'Recruiter account created! Discover public student portfolios.'
+          : 'Workspace created! Your Vault remains private by default.',
+        'success'
+      );
+      navigate(defaultHomeRouteForUser(newUser));
     });
   }
 
@@ -1636,14 +2350,14 @@
       const ws = workspaces[u.id];
       if (!ws || !ws.profile) continue;
 
-      const pubAchievements = (ws.achievements || []).filter((a) => a.visibility === 'public');
-      const pubProjects = (ws.projects || []).filter((p) => p.visibility === 'public');
-      const pubResources = (ws.resources || []).filter((r) => r.visibility === 'public');
+      const pubAchievements = (ws.achievements || []).filter((a) => normalizeVisibility(a.visibility, 'only_me') === 'everyone');
+      const pubProjects = (ws.projects || []).filter((p) => normalizeVisibility(p.visibility, 'only_me') === 'everyone');
+      const pubResources = (ws.resources || []).filter((r) => normalizeVisibility(r.visibility, 'only_me') === 'everyone');
       const pubPortfolioCount =
         pubAchievements.filter((a) => a.inPortfolio).length +
         pubProjects.filter((p) => p.inPortfolio).length;
 
-      if (ws.profile.isPublic === true) {
+      if (ws.profile.isPublic === true && normalizeVisibility(ws.profile.visibility, 'everyone') === 'everyone') {
         publicProfiles.push({
           userId: u.id,
           profile: ws.profile,
@@ -1914,7 +2628,7 @@
     const user = users.find((u) => u.id === targetUserId);
     const ws = user ? getWorkspace(user.id) : null;
 
-    if (!user || !ws || !ws.profile || ws.profile.isPublic !== true) {
+    if (!user || !ws || !ws.profile || ws.profile.isPublic !== true || normalizeVisibility(ws.profile.visibility, 'everyone') !== 'everyone') {
       container.innerHTML = `
         <section class="section-block">
           <div class="container" style="max-width:640px;">
@@ -1932,9 +2646,9 @@
 
     const p = ws.profile;
     // Strictly filter ONLY public records
-    const pubAchievements = (ws.achievements || []).filter((a) => a.visibility === 'public');
-    const pubProjects = (ws.projects || []).filter((pr) => pr.visibility === 'public');
-    const pubResources = (ws.resources || []).filter((r) => r.visibility === 'public');
+    const pubAchievements = (ws.achievements || []).filter((a) => normalizeVisibility(a.visibility, 'only_me') === 'everyone');
+    const pubProjects = (ws.projects || []).filter((pr) => normalizeVisibility(pr.visibility, 'only_me') === 'everyone');
+    const pubResources = (ws.resources || []).filter((r) => normalizeVisibility(r.visibility, 'only_me') === 'everyone');
     const portfolioAchievements = pubAchievements.filter((a) => a.inPortfolio);
     const portfolioProjects = pubProjects.filter((pr) => pr.inPortfolio);
 
@@ -2081,7 +2795,13 @@
     profile: ['Profile & My Story', 'Personal identity & story generated from saved records'],
     'shared-resources': ['Shared Resources', 'Published items & community bookmarks'],
     explore: ['Explore', 'Discover publicly shared student resources & portfolios'],
-    settings: ['Settings', 'Account, privacy, storage & appearance preferences']
+    settings: ['Settings', 'Account, privacy, storage & appearance preferences'],
+    'recruiter-dashboard': ['Recruiter Dashboard', 'Discover talent and manage your candidate pipeline'],
+    'recruiter-discover': ['Discover Students', 'Explore students who have chosen to make their profiles public'],
+    'recruiter-search': ['Search & Filters', 'Find candidates by skills, course and institution'],
+    'recruiter-saved': ['Saved Candidates', 'Your private shortlist of promising students'],
+    'recruiter-portfolios': ['Public Portfolios', 'Explore published student work and portfolios'],
+    'recruiter-notifications': ['Notifications', 'Updates from your recruiter workspace']
   };
 
   function renderWorkspaceShell(route, user) {
@@ -2092,36 +2812,42 @@
     workspaceShell.classList.remove('hidden');
 
     const ws = getWorkspace(user.id);
+    if (user.accountType === 'recruiter' && (!ws.settings.theme || ws.settings.theme === 'classic')) {
+      ws.settings.theme = 'midnight';
+      updateWorkspace(user.id, (current) => { current.settings.theme = 'midnight'; return current; });
+    }
     applyUserPreferences(ws);
 
-    // Populate sidebar icons once
+    const isRecruiter = user.accountType === 'recruiter';
+    document.getElementById('student-sidebar-nav').classList.toggle('hidden', isRecruiter);
+    document.getElementById('recruiter-sidebar-nav').classList.toggle('hidden', !isRecruiter);
+    document.getElementById('sidebar-storage-mini').classList.toggle('hidden', isRecruiter);
+
     document.querySelectorAll('.nav-icon[data-icon]').forEach((el) => {
       if (!el.innerHTML) el.innerHTML = ICONS[el.dataset.icon] || '';
     });
-
-    // Active sidebar link
     document.querySelectorAll('.sidebar-link').forEach((link) => {
       link.classList.toggle('active', link.dataset.route === route);
     });
 
-    // Update topbar title
     const [title, subtitle] = ROUTE_TITLES[route] || ['Workspace', ''];
     document.getElementById('topbar-page-title').textContent = title;
     document.getElementById('topbar-page-subtitle').textContent = subtitle;
 
-    // Update sidebar user & storage summary
     const metrics = computeGrowthMetrics(ws);
     const avatarEl = document.getElementById('sidebar-user-avatar');
     avatarEl.innerHTML = ws.profile.avatarDataUrl
       ? `<img src="${escapeHtml(ws.profile.avatarDataUrl)}" alt="${escapeHtml(ws.profile.fullName)}" />`
       : escapeHtml(getInitials(ws.profile.fullName));
     document.getElementById('sidebar-user-name').textContent = ws.profile.fullName;
-    document.getElementById('sidebar-user-level').textContent = `Level ${metrics.currentLevel.level} • ${metrics.currentLevel.name}`;
+    document.getElementById('sidebar-user-level').textContent = isRecruiter
+      ? `${ws.profile.company || 'Recruiter Account'}`
+      : `Level ${metrics.currentLevel.level} • ${metrics.currentLevel.name}`;
     document.getElementById('sidebar-storage-text').textContent = `${formatBytes(metrics.usedBytes)} / 500 MB`;
     document.getElementById('sidebar-storage-bar').style.width = `${metrics.storagePct.toFixed(1)}%`;
 
     const unreadCount = (ws.activities || []).filter((a) => !a.read).length;
-    const badgeEl = document.getElementById('sidebar-activity-badge');
+    const badgeEl = document.getElementById(isRecruiter ? 'recruiter-notif-badge' : 'sidebar-activity-badge');
     const dotEl = document.getElementById('topbar-notif-dot');
     if (unreadCount > 0) {
       badgeEl.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
@@ -2132,25 +2858,164 @@
       dotEl.classList.add('hidden');
     }
 
-    // Close mobile sidebar drawer
+    const notifLink = document.querySelector('.topbar-notif-btn');
+    if (notifLink) {
+      notifLink.href = isRecruiter ? '#recruiter-notifications' : '#activity';
+      notifLink.dataset.route = isRecruiter ? 'recruiter-notifications' : 'activity';
+    }
+    const quickAdd = document.getElementById('topbar-quick-add-btn');
+    if (quickAdd && isRecruiter) quickAdd.innerHTML = `${ICONS.search}<span>Find Students</span>`;
+
     closeMobileSidebar();
-
     const content = document.getElementById('workspace-content');
-    if (route === 'dashboard') renderDashboardView(content, user, ws, metrics);
-    else if (route === 'activity') renderActivityView(content, user, ws);
-    else if (route === 'vault') renderVaultOrDocumentsView(content, user, ws, 'vault');
-    else if (route === 'documents') renderVaultOrDocumentsView(content, user, ws, 'documents');
-    else if (route === 'achievements') renderAchievementsView(content, user, ws);
-    else if (route === 'resources') renderResourcesView(content, user, ws);
-    else if (route === 'projects') renderProjectsView(content, user, ws);
-    else if (route === 'growth-journey') renderGrowthJourneyView(content, user, ws, metrics);
-    else if (route === 'portfolio') renderPortfolioView(content, user, ws);
-    else if (route === 'profile') renderProfileView(content, user, ws, metrics);
-    else if (route === 'shared-resources') renderSharedResourcesView(content, user, ws);
-    else if (route === 'explore') renderExplorePage(content, true);
-    else if (route === 'settings') renderSettingsView(content, user, ws, metrics);
-
+    if (isRecruiter) {
+      renderRecruiterWorkspaceRoute(route, content, user, ws);
+    } else {
+      if (route === 'dashboard') renderDashboardView(content, user, ws, metrics);
+      else if (route === 'activity') renderActivityView(content, user, ws);
+      else if (route === 'vault') renderVaultOrDocumentsView(content, user, ws, 'vault');
+      else if (route === 'documents') renderVaultOrDocumentsView(content, user, ws, 'documents');
+      else if (route === 'achievements') renderAchievementsView(content, user, ws);
+      else if (route === 'resources') renderResourcesView(content, user, ws);
+      else if (route === 'projects') renderProjectsView(content, user, ws);
+      else if (route === 'growth-journey') renderGrowthJourneyView(content, user, ws, metrics);
+      else if (route === 'portfolio') renderPortfolioView(content, user, ws);
+      else if (route === 'profile') renderProfileView(content, user, ws, metrics);
+      else if (route === 'shared-resources') renderSharedResourcesView(content, user, ws);
+      else if (route === 'explore') renderExplorePage(content, true);
+      else if (route === 'settings') renderSettingsView(content, user, ws, metrics);
+    }
     bindLogoFallbacks();
+  }
+
+  function recruiterDirectory() {
+    const directory = collectPublicDirectory();
+    return directory.publicProfiles.filter((entry) => entry.profile && entry.profile.isPublic === true && normalizeVisibility(entry.profile.visibility, 'everyone') === 'everyone');
+  }
+
+  function recruiterCandidateCard(entry, savedIds = []) {
+    const p = entry.profile;
+    const saved = savedIds.includes(entry.userId);
+    const skills = (p.skills || []).slice(0, 5);
+    return `
+      <article class="card card-hover recruiter-candidate-card">
+        <div class="flex-between mb-1">
+          <div class="flex-center">
+            <div class="avatar">${p.avatarDataUrl ? `<img src="${escapeHtml(p.avatarDataUrl)}" alt="${escapeHtml(p.fullName)}" />` : escapeHtml(getInitials(p.fullName))}</div>
+            <div><h3 style="margin:0;font-size:1rem;">${escapeHtml(p.fullName)}</h3><p class="text-muted" style="font-size:.78rem;margin:0;">${escapeHtml(p.headline || p.major || 'Student')}</p></div>
+          </div>
+          <span class="badge badge-public">Public profile</span>
+        </div>
+        <p class="text-sm text-muted mb-1">${escapeHtml([p.major, p.institution, p.academicYear].filter(Boolean).join(' • ') || 'Student profile')}</p>
+        <p class="text-sm">${escapeHtml(p.bio || 'This student has chosen to share their GrowthSpace profile.')}</p>
+        ${skills.length ? `<div class="flex-center mb-2">${skills.map((skill) => `<span class="badge badge-learning">${escapeHtml(skill)}</span>`).join('')}</div>` : ''}
+        <div class="flex-center" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:.8rem;">
+          <a class="btn btn-outline btn-sm" href="#public-profile/${encodeURIComponent(entry.userId)}">View Public Profile</a>
+          <button type="button" class="btn ${saved ? 'btn-secondary' : 'btn-primary'} btn-sm recruiter-save-btn" data-candidate-id="${escapeHtml(entry.userId)}">${saved ? 'Saved' : 'Save Candidate'}</button>
+        </div>
+      </article>`;
+  }
+
+  function renderRecruiterWorkspaceRoute(route, container, user, ws) {
+    const candidates = recruiterDirectory();
+    const savedIds = ws.recruiterSaved || [];
+    if (route === 'recruiter-dashboard') {
+      const savedCandidates = candidates.filter((c) => savedIds.includes(c.userId));
+      const recent = candidates.slice(0, 3);
+      container.innerHTML = `
+        <section class="recruiter-welcome card">
+          <div><span class="section-kicker">${escapeHtml(ws.profile.company || 'Recruiter Workspace')}</span><h2>Welcome, ${escapeHtml(ws.profile.fullName)}.</h2><p class="text-muted">Discover student talent through work they have chosen to share publicly.</p></div>
+          <a href="#recruiter-discover" class="btn btn-primary">Discover Students</a>
+        </section>
+        <div class="cards-grid-3 recruiter-stats-grid">
+          <div class="card"><span class="text-muted">Discoverable students</span><div class="stat-number">${candidates.length}</div><p class="text-sm text-muted">Public profiles available</p></div>
+          <div class="card"><span class="text-muted">Saved candidates</span><div class="stat-number">${savedCandidates.length}</div><p class="text-sm text-muted">In your private shortlist</p></div>
+          <div class="card"><span class="text-muted">Company</span><div class="stat-number" style="font-size:1.25rem;">${escapeHtml(ws.profile.company || 'Not set')}</div><p class="text-sm text-muted">Recruiter account</p></div>
+        </div>
+        <div class="flex-between mb-1"><div><h2>Recently discoverable students</h2><p class="text-muted text-sm">Only student profiles set to public are shown.</p></div><a href="#recruiter-discover" class="btn btn-ghost btn-sm">View all →</a></div>
+        ${recent.length ? `<div class="cards-grid-3">${recent.map((entry) => recruiterCandidateCard(entry, savedIds)).join('')}</div>` : recruiterEmptyState('No public student profiles are available yet','When students choose to make their profiles discoverable, they will appear here.')}`;
+      bindRecruiterSaveButtons(container, user);
+      return;
+    }
+    if (route === 'recruiter-discover' || route === 'recruiter-search') {
+      const query = uiState.recruiterSearch.trim().toLowerCase();
+      const filtered = candidates.filter(({ profile: p }) => {
+        const hay = [p.fullName,p.headline,p.major,p.institution,p.bio,...(p.skills||[]),...(p.interests||[])].join(' ').toLowerCase();
+        return !query || hay.includes(query);
+      });
+      container.innerHTML = `
+        <div class="section-heading"><span class="section-kicker">Talent discovery</span><h2>${route === 'recruiter-search' ? 'Search students' : 'Discover students'}</h2><p class="text-muted">Search public student profiles by name, skills, course, university or interests. Private profiles and records are excluded.</p></div>
+        <div class="page-toolbar"><div class="toolbar-filters"><div class="search-input-wrap">${ICONS.search}<input id="recruiter-search-input" class="form-control" type="search" placeholder="Search name, skills, course, university..." value="${escapeHtml(uiState.recruiterSearch)}"></div></div><span class="text-muted text-sm">${filtered.length} public ${filtered.length === 1 ? 'profile' : 'profiles'}</span></div>
+        ${filtered.length ? `<div class="cards-grid-3">${filtered.map((entry) => recruiterCandidateCard(entry, savedIds)).join('')}</div>` : recruiterEmptyState('No matching public students','Try another skill, course or university. Students who keep their profiles private will not appear here.')}`;
+      const input = document.getElementById('recruiter-search-input');
+      input.addEventListener('input', () => { uiState.recruiterSearch = input.value; const pos=input.selectionStart; renderRecruiterWorkspaceRoute(route,container,user,getWorkspace(user.id)); const next=document.getElementById('recruiter-search-input'); next.focus(); next.setSelectionRange(pos,pos); });
+      bindRecruiterSaveButtons(container, user);
+      return;
+    }
+    if (route === 'recruiter-saved') {
+      const saved = candidates.filter((c) => savedIds.includes(c.userId));
+      container.innerHTML = `<div class="section-heading"><span class="section-kicker">Your shortlist</span><h2>Saved Candidates</h2><p class="text-muted">Your shortlist is private to this recruiter account. Students are included only while their profiles remain public.</p></div>${saved.length ? `<div class="cards-grid-3">${saved.map((entry) => recruiterCandidateCard(entry,savedIds)).join('')}</div>` : recruiterEmptyState('No saved candidates yet','Visit Discover Students and save profiles you would like to review later.')}`;
+      bindRecruiterSaveButtons(container,user);
+      return;
+    }
+    if (route === 'recruiter-portfolios') {
+      const portfolioCandidates = candidates.filter((entry) => {
+        const target = getWorkspace(entry.userId);
+        return target && ((target.projects||[]).some((x) => normalizeVisibility(x.visibility, 'only_me') === 'everyone' && x.inPortfolio) || (target.achievements||[]).some((x) => normalizeVisibility(x.visibility, 'only_me') === 'everyone' && x.inPortfolio));
+      });
+      container.innerHTML = `<div class="section-heading"><span class="section-kicker">Student work showcase</span><h2>Public Portfolios</h2><p class="text-muted">Browse student profiles with work they have explicitly published to their portfolio.</p></div>${portfolioCandidates.length ? `<div class="cards-grid-3">${portfolioCandidates.map((entry) => recruiterCandidateCard(entry,savedIds)).join('')}</div>` : recruiterEmptyState('No public portfolios yet','Published student portfolios will appear here when students add work to their public showcase.')}`;
+      bindRecruiterSaveButtons(container,user);
+      return;
+    }
+    if (route === 'recruiter-notifications') {
+      const activities = ws.activities || [];
+      container.innerHTML = `<div class="section-heading"><span class="section-kicker">Workspace updates</span><h2>Notifications</h2><p class="text-muted">Updates related to your recruiter account and saved candidate activity.</p></div>${activities.length ? `<div class="card">${activities.map((a) => `<div class="activity-row"><div><strong>${escapeHtml(a.message || 'Workspace update')}</strong><p class="text-muted text-sm">${formatDate(a.timestamp || a.createdAt)}</p></div><span class="badge ${a.read ? 'badge-neutral' : 'badge-violet'}">${a.read ? 'Read' : 'New'}</span></div>`).join('')}</div><button id="recruiter-mark-read" class="btn btn-outline btn-sm mt-2" type="button">Mark all as read</button>` : recruiterEmptyState('You are all caught up','Recruiter workspace updates will appear here.')}`;
+      const mark = document.getElementById('recruiter-mark-read');
+      if (mark) mark.addEventListener('click', () => { updateWorkspace(user.id,(current) => { current.activities.forEach((a) => { a.read=true; }); return current; }); renderWorkspaceShell('recruiter-notifications',user); });
+      return;
+    }
+    if (route === 'settings') {
+      renderRecruiterSettings(container,user,ws);
+      return;
+    }
+    renderRecruiterWorkspaceRoute('recruiter-dashboard',container,user,ws);
+  }
+
+  function recruiterEmptyState(title, description) {
+    return `<div class="empty-state"><div class="empty-state-icon">${ICONS.people}</div><h3>${escapeHtml(title)}</h3><p class="text-muted">${escapeHtml(description)}</p></div>`;
+  }
+
+  function bindRecruiterSaveButtons(container, user) {
+    container.querySelectorAll('.recruiter-save-btn').forEach((button) => button.addEventListener('click', () => {
+      const candidateId = button.dataset.candidateId;
+      updateWorkspace(user.id,(ws) => {
+        ws.recruiterSaved = ws.recruiterSaved || [];
+        if (ws.recruiterSaved.includes(candidateId)) ws.recruiterSaved = ws.recruiterSaved.filter((id) => id !== candidateId);
+        else ws.recruiterSaved.push(candidateId);
+        return ws;
+      });
+      const route = parseHash().route;
+      renderWorkspaceShell(route,user);
+      showToast(button.textContent.trim() === 'Saved' ? 'Candidate removed from shortlist.' : 'Candidate saved to your private shortlist.','success');
+    }));
+  }
+
+  function renderRecruiterSettings(container,user,ws) {
+    const settings = ws.settings || {};
+    container.innerHTML = `
+      <div class="section-heading"><span class="section-kicker">Recruiter account</span><h2>Workspace Settings</h2><p class="text-muted">Manage your company identity, account preferences and recruiter workspace appearance.</p></div>
+      <div class="cards-grid-2">
+        <section class="card"><h3>Company &amp; Account</h3><form id="recruiter-settings-form"><div class="form-group"><label class="form-label" for="rec-name">Full Name</label><input class="form-control" id="rec-name" value="${escapeHtml(ws.profile.fullName)}" required></div><div class="form-group"><label class="form-label" for="rec-company">Company / Organisation</label><input class="form-control" id="rec-company" value="${escapeHtml(ws.profile.company || '')}" required></div><div class="form-group"><label class="form-label" for="rec-role">Hiring Role / Title</label><input class="form-control" id="rec-role" value="${escapeHtml(ws.profile.recruiterRole || '')}"></div><div class="form-group"><label class="form-label" for="rec-email">Email Address</label><input class="form-control" id="rec-email" type="email" value="${escapeHtml(user.email)}" required></div><div class="form-group"><label class="form-label" for="rec-password">New Demo Password</label><input class="form-control" id="rec-password" type="password" minlength="6" placeholder="Leave blank to keep current"></div><button class="btn btn-primary" type="submit">Save Account Details</button></form></section>
+        <section class="card"><h3>Appearance</h3><p class="text-muted text-sm">Choose the visual theme for your recruiter workspace.</p><div class="theme-grid">${THEMES.map((theme) => `<button type="button" class="theme-swatch-card ${(settings.theme || 'midnight')===theme.id?'active':''}" data-recruiter-theme="${theme.id}"><div class="theme-swatch-bar">${theme.swatches.map((c)=>`<span style="background:${c}"></span>`).join('')}</div><div class="theme-swatch-name">${escapeHtml(theme.name)}</div><div class="theme-swatch-desc">${escapeHtml(theme.desc)}</div></button>`).join('')}</div><div class="divider"></div><h3>Privacy &amp; Access</h3><p class="text-sm text-muted">Recruiter accounts can browse only student profiles and portfolio items explicitly published by students. Private vaults, notes, documents and academic planners are never accessible.</p></section>
+      </div>`;
+    document.getElementById('recruiter-settings-form').addEventListener('submit',(e)=>{
+      e.preventDefault(); const email=document.getElementById('rec-email').value.trim().toLowerCase(); const password=document.getElementById('rec-password').value;
+      const users=getUsers(); if(users.some((u)=>u.id!==user.id && String(u.email).toLowerCase()===email)){showToast('That email is already in use.','error');return;}
+      const account=users.find((u)=>u.id===user.id); if(account){account.email=email;if(password && password.length>=6)account.password=password;saveUsers(users);writeJSON(STORAGE_KEYS.SESSION,{userId:account.id,email:account.email,loggedInAt:new Date().toISOString()});}
+      updateWorkspace(user.id,(current)=>{current.profile.fullName=document.getElementById('rec-name').value.trim();current.profile.company=document.getElementById('rec-company').value.trim();current.profile.recruiterRole=document.getElementById('rec-role').value.trim();current.profile.headline=current.profile.recruiterRole;return current;});
+      showToast('Recruiter account details saved.','success');renderWorkspaceShell('settings',getCurrentUser());
+    });
+    container.querySelectorAll('[data-recruiter-theme]').forEach((button)=>button.addEventListener('click',()=>{const theme=button.dataset.recruiterTheme;updateWorkspace(user.id,(current)=>{current.settings.theme=theme;return current;});renderWorkspaceShell('settings',getCurrentUser());}));
   }
 
   /* ------------------------------------------------------------------------
@@ -4393,9 +5258,9 @@
      11. Shared Resources View
      ------------------------------------------------------------------------ */
   function renderSharedResourcesView(container, user, ws) {
-    const pubResources = (ws.resources || []).filter((r) => r.visibility === 'public');
-    const pubProjects = (ws.projects || []).filter((p) => p.visibility === 'public');
-    const pubAchievements = (ws.achievements || []).filter((a) => a.visibility === 'public');
+    const pubResources = (ws.resources || []).filter((r) => normalizeVisibility(r.visibility, 'only_me') === 'everyone');
+    const pubProjects = (ws.projects || []).filter((p) => normalizeVisibility(p.visibility, 'only_me') === 'everyone');
+    const pubAchievements = (ws.achievements || []).filter((a) => normalizeVisibility(a.visibility, 'only_me') === 'everyone');
 
     const { publicItems } = collectPublicDirectory();
     const bookmarkKeys = new Set(ws.bookmarks || []);
@@ -4759,6 +5624,7 @@
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', async () => {
     ensureDemoSeedData();
+    ensureDemoRecruiterAccount();
     bindLogoFallbacks();
 
     const activeUser = getCurrentUser();
@@ -4796,7 +5662,9 @@
     // Quick Add in topbar
     document.getElementById('topbar-quick-add-btn').addEventListener('click', () => {
       const u = getCurrentUser();
-      if (u) openQuickAddMenu(u);
+      if (!u) return;
+      if (u.accountType === 'recruiter') navigate('recruiter-discover');
+      else openQuickAddMenu(u);
     });
 
     // Delegated Sign Out listener (works everywhere, clears session & reloads immediately)
